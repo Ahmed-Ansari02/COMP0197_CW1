@@ -1,0 +1,383 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+Sequence ModellingSequence Modelling
+
+--- Page 3 ---
+Sequence Modelling
+Independent and identically distributed random variables – the i.i.d. assumption
+𝑥1 𝑥2 𝑥3 𝑥4 𝑥5 ⋯⋯
+𝑝𝑥1,⋯𝑥𝑁=𝑝𝑥1ෑ
+𝑛=2𝑁
+𝑝𝑥𝑛𝑥1,⋯𝑥𝑛−1
+𝑝𝑥1,⋯𝑥𝑁=ෑ
+𝑛=1𝑁
+𝑝𝑥𝑛time
+
+--- Page 4 ---
+Sequence Modelling
+The first -order Markov model
+𝑝𝑥1,⋯𝑥𝑁=𝑝𝑥1ෑ
+𝑛=2𝑁
+𝑝𝑥𝑛𝑥𝑛−1𝑥1 𝑥2 𝑥3 𝑥4 𝑥5 ⋯⋯
+
+--- Page 5 ---
+Sequence Modelling
+The second -order Markov model
+𝑝𝑥1,⋯𝑥𝑁=𝑝𝑥1𝑝𝑥2𝑥1ෑ
+𝑛=3𝑁
+𝑝𝑥𝑛𝑥𝑛−1,𝑥𝑛−2𝑥1 𝑥2 𝑥3 𝑥4 𝑥5 ⋯⋯
+
+--- Page 6 ---
+Sequence Modelling
+The hidden Markov model
+𝑝𝑥1,⋯𝑥𝑁,𝑧1,⋯𝑧𝑁=𝑝𝑧1ෑ
+𝑛=2𝑁
+𝑝𝑧𝑛𝑧𝑛−1 ෑ
+𝑛=1𝑁
+𝑝𝑥𝑛𝑧𝑛𝑥1 𝑥2 𝑥3 𝑥4 𝑥5 ⋯⋯
+𝑧1 𝑧2 𝑧3 𝑧4 𝑧5
+
+--- Page 7 ---
+Sequence Modelling
+‒Sequential data
+    NLP , word embedding
+‒Recurrent neural networks
+ Unfolding, output recurrence, input as context, bidirectional RNNs, 
+‒Backpropagation through time
+‒Long short term memory
+‒Encoder -decoder
+‒Attention mechanism
+
+--- Page 8 ---
+Sequence Modelling | Sequential DataSequence Modelling | Sequential Data
+
+--- Page 9 ---
+Sequence Modelling | Sequential Data
+Natural language processing
+Data: audio, speech, text, word, video, automobile/robotic sensory…
+Applications: speech recognition, text analysis, word completion, translation, video 
+captioning…
+
+
+--- Page 10 ---
+Sequence Modelling | Sequential Data
+Language models
+Token -based language models 
+‒ Modelling sequences of tokens (phrases, n -grams, (sub -)words, characters)
+1. Standardisation before tokenisation, e.g. lowercasing, punctuation stripping
+2. Tokenisation (10k – 100k tokens), e.g. 
+• Word -level tokenisation: straightforward vocabulary construction
+• Byte Pair Encoding (BPR), SentencePeice , WordPeice : adaptive sub -word tokenisation for desirable* vocabulary
+•  Size of vocabulary vs. rare / out -of-distribution word
+3. Transforming each (string) example into a (e.g. pad -to-max -tokens, trim) vector of token indices
+
+
+--- Page 11 ---
+Sequence Modelling | Sequential Data
+Language models
+Word embeddings
+‒ One-hot (independence, extremely sparse and inefficient)
+‒ Indexing (meaninglessly ordinal)
+‒ Embedding in dense representation
+• One-hot is a special case that encodes no similarity, i.e. independence
+• Learnable representation
+• Embedding space size and dimensionality, oft. 8 -1024 trainable weights, (token length: BERT 512 -768, GPT 1024 -768)
+• Vocabulary vs. dictionary (e.g. key -value -query in transformer)?
+
+
+--- Page 12 ---
+Sequence Modelling | Recurrent Neural NetworksSequence Modelling | Recurrent Neural Networks
+
+--- Page 13 ---
+Sequence Modelling | Recurrent Neural Networks
+A basic example
+‒Input vector - 𝐱𝑡 
+‒Hidden layer - 𝐡𝑡=𝑓𝐱𝑡,𝐡𝑡−1,𝐰𝑥→ℎ,𝐰ℎ→ℎ=𝜏𝐰𝑥→ℎT𝐱𝑡+𝐰ℎ→ℎT𝐡𝑡−1
+where 𝜏𝑧=tanh 𝑧=𝑒𝑧−𝑒−𝑧
+𝑒𝑧+𝑒−𝑧
+‒Output - 𝑦𝑡=𝑔𝐰ℎ→𝑦T𝐡𝑡
+Choice of 𝑔∙?
+𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ
+
+--- Page 14 ---
+Sequence Modelling | Recurrent Neural Networks
+Unfolding / unrolling
+𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡−1𝑦𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ
+𝐡𝑡+2 𝐡𝑡−2𝐰ℎ→ℎ 𝐰ℎ→ℎ
+
+
+--- Page 15 ---
+Sequence Modelling | Recurrent Neural Networks
+Single output
+𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ
+𝐰𝑥→ℎ𝐡𝑡
+𝐱𝑡𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ
+𝐡𝑡−2𝐰ℎ→ℎ
+
+
+--- Page 16 ---
+Sequence Modelling | Recurrent Neural Networks
+Bidirectional RNNs
+‒ “Future -dependent” application*
+‒ Performance gain?
+𝐡𝑡−1𝑦𝑡−1
+𝐱𝑡−1𝐡𝑡𝑦𝑡
+𝐱𝑡𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐛𝑡−1 𝐛𝑡 𝐛𝑡+1
+
+--- Page 17 ---
+Sequence Modelling | Backpropagation Through TimeSequence Modelling | Backpropagation Through Time
+
+--- Page 18 ---
+Sequence Modelling | Recurrent Neural Networks
+Single output
+𝐡𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ
+𝐰𝑥→ℎ𝐡𝑡
+𝐱𝑡𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ
+
+
+--- Page 19 ---
+Sequence Modelling | Backpropagation Through Time
+Multiple (variable -length) output
+𝐡𝑡−1𝑦𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ
+
+
+--- Page 20 ---
+Sequence Modelling | Backpropagation Through Time
+BPTT algorithm
+1. Read a sequence of input and output pairs
+2. “Unroll” the network
+3. Forward evaluation 
+4. Backward gradient estimation
+5. “Roll up” the network 
+6. Update weights using the accumulated gradients 
+7. Repeat
+
+
+--- Page 21 ---
+Sequence Modelling | Backpropagation Through Time
+Examples of truncated BPTT algorithm
+1. TBPTT( n,n): Updates are performed at the end of the 
+sequence across all timesteps in the sequence (e.g. BPTT).
+2. TBPTT(1,n): timesteps are processed one at a time 
+followed by an update that covers all timesteps seen so 
+far (e.g. classical TBPTT by Williams and Peng).
+3. TBPTT(k1,1): The network likely does not have enough 
+temporal context to learn, relying heavily on internal state 
+and inputs.
+4. TBPTT(k1,k2), where k1<k2<n: Multiple updates are 
+performed per sequence which can accelerate training.
+5. TBPTT(k1,k2), where k1=k2: A common configuration 
+where a fixed number of timesteps are used for both 
+forward and backward -pass timesteps (e.g. 10s to 100s).
+
+--- Page 22 ---
+Sequence Modelling | Long Short Term MemorySequence Modelling | Long Short Term Memory
+
+--- Page 23 ---
+Sequence Modelling | Long Short Term Memory
+Vanishing gradient in RNNs
+
+--- Page 24 ---
+Sequence Modelling | Long Short Term Memory
+Long -term dependencies
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 25 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒Forget gate
+‒Input gate
+‒State update
+‒Output gate
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 26 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒Cell state
+‒Gates
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 27 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒Forget gate
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 28 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒Input gate
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 29 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒State update
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 30 ---
+Sequence Modelling | Long Short Term Memory
+LSTM networks
+‒Output gate
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 31 ---
+Sequence Modelling | Long Short Term Memory
+Gated recurrent units ( GRUs ) and LSTM variants
+https://colah.github.io/posts/2015 -08-Understanding -LSTMs/
+
+
+--- Page 32 ---
+Sequence Modelling | Encoder -DecoderSequence Modelling | Encoder -Decoder
+
+--- Page 33 ---
+Sequence Modelling | Encoder -Decoder
+Output recurrence
+• Restricted hidden representation – no direct link between hidden units, less capable but parallelisable*
+• Teacher forcing – recurrent output𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡−1𝑦𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ
+𝐡𝑡+2𝐰ℎ→ℎ 𝐰ℎ→ℎ
+𝑦𝑡−2
+
+--- Page 34 ---
+Sequence Modelling | Encoder -Decoder
+Input as context
+Conditioned on variable -length input
+‒ Conditional modelling of target 𝑡
+𝑝𝑡1,…,𝑡𝑇𝐱1,…,𝐱𝑡=ෑ
+𝑡𝑝𝑡𝑡 𝐱1,…,𝐱𝑡
+‒ Variable but equal input and output lengths
+𝐡𝑡−1𝑦𝑡−1
+𝐱𝑡−1𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡𝑦𝑡
+𝐱𝑡𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐱𝑡+1𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐰ℎ→ℎ𝐡𝑡+2 𝐡𝑡−2𝐰ℎ→ℎ 𝐰ℎ→ℎ𝑡𝑡−1 𝑡𝑡 𝑡𝑡+1
+𝐰𝑡→ℎ 𝐰𝑡→ℎ 𝐰𝑡→ℎ
+
+--- Page 35 ---
+Sequence Modelling | Encoder -Decoder
+Input as context
+Conditioned on fixed -length input 
+𝐱
+‒ Conditional modelling of target 𝑡
+𝑝𝑡1,…,𝑡𝑇𝐱 =ෑ
+𝑡𝑝𝑡𝑡 𝐱 
+‒ Conditional independence given 𝐱 
+Thus, add connections 𝐰𝑡→ℎ
+‒ e.g. seq2seq*, attention*
+𝐡𝑡−1𝑦𝑡−1
+𝐰ℎ→ℎ𝐰ℎ→𝑦
+𝐡𝑡𝑦𝑡
+𝐱𝐰ℎ→𝑦
+𝐰𝑥→ℎ𝐡𝑡+1𝑦𝑡+1
+𝐰ℎ→𝑦
+𝐰ℎ→ℎ𝐡𝑡+2 𝐡𝑡−2𝐰ℎ→ℎ 𝐰ℎ→ℎ𝑡𝑡−1 𝑡𝑡 𝑡𝑡+1
+𝐰𝑡→ℎ 𝐰𝑡→ℎ 𝐰𝑡→ℎ
+
+--- Page 36 ---
+Sequence Modelling | Encoder -Decoder
+Sequence -to-sequence with variable lengths
+𝐡𝑡−1𝑦𝑡−1
+𝐡𝑡𝑦𝑡
+𝐱𝐡𝑡+1𝑦𝑡+1
+
+--- Page 37 ---
+Sequence Modelling | Encoder -Decoder
+Sequence -to-sequence with variable lengths
+𝐞𝑡−1𝑦𝑡−1
+𝐞𝑡𝑦𝑡
+𝐜𝐞𝑡+1𝑦𝑡+1
+𝐱𝑡−1 𝐱𝑡 𝐱𝑡+1𝐝𝑡−1 𝐝𝑡 𝐝𝑡+1Output
+Decoder
+Context
+Encoder
+Input
+
+--- Page 38 ---
+Sequence Modelling | Encoder -Decoder
+Seq2Seq architecture
+
+
+--- Page 39 ---
+Sequence Modelling | Encoder -Decoder
+Learnable weights on context vector
+(Self -)Attention mechanism 
+𝐞𝑡−1𝑦𝑡−1
+𝐞𝑡𝑦𝑡
+𝐜𝐞𝑡+1𝑦𝑡+1
+𝐱𝑡−1 𝐱𝑡 𝐱𝑡+1𝐝𝑡−1 𝐝𝑡 𝐝𝑡+1
+
+
+--- Page 40 ---
+Sequence Modelling | Encoder -Decoder
+Self-Attention and encoder -decoder attention
+
+
+--- Page 41 ---
+Sequence Modelling | Encoder -Decoder
+Multi -head Attention and positional encoding
+
+
+--- Page 42 ---
+Sequence Modelling | Encoder -Decoder
+Transformer
+Vaswani, A., Shazeer , N., Parmar, N., Uszkoreit , J., Jones, L., Gomez, A.N., Kaiser, Ł. and Polosukhin , I., 2017. Attention is all you need. In Advances in neural 
+information processing systems (pp. 5998 -6008).
+
+--- Page 43 ---
+Sequence Modelling | Encoder -Decoder
+Vision transformer
+Dosovitskiy , A., Beyer, L., Kolesnikov, A., Weissenborn , D., Zhai, X., Unterthiner , T., Dehghani , M., Minderer , M., Heigold , G., Gelly , S. and Uszkoreit , J., 2020. An image is worth 16x16 words: Transformers for image 
+recognition at scale. arXiv  preprint arXiv:2010.11929 .
+
+--- Page 44 ---
+Sequence Modelling
+Change the RNN in the “text classification” tutorial to a CNN
+Compare the model performance

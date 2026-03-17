@@ -1,0 +1,303 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+Development and EvaluationEvaluation
+
+--- Page 3 ---
+Evaluation
+A typical workflow to develop and evaluate a deep neural network
+1.Formulate a machine learning problem
+e.g. classification/regression, input, output, model, training loss, evaluation metrics
+2.Plan data
+Data collection, partitioning, collect more data
+3.Developing models
+Training, tuning, regularising
+4.Evaluation and validation
+Test, external validation
+5.Deployment and monitoring
+Application -specific
+
+--- Page 4 ---
+‒Goals
+Performance, overfitting and data leakage, 
+‒Data
+Planning, cross -validation, collection, data cleaning, data bias, active learning
+‒Models
+Baseline models, hyperparameter tuning, autoML
+‒Applications
+Deployment considerations, computer vision, natural language processing, medical imaging, roboticsEvaluation
+
+--- Page 5 ---
+Evaluation | GoalsEvaluation | Goals
+
+--- Page 6 ---
+Evaluation | Goals
+Performance
+Code: maintainability, expandability, readability, tested, documented …
+Development time and resource : developing cycles, model training time, GPU requirement, data requirement
+Inference performance: speed, inference hardware requirement, accuracy / generalisation
+Application: useful?
+Performance metrics
+Loss on training data
+Loss on unseen data
+Metrics on unseen data
+Metrics on holdout data
+Metrics on “out -of-distribution” data
+Metrics on downstream tasks
+
+
+--- Page 7 ---
+Evaluation | Goals
+Examples
+
+
+--- Page 8 ---
+Evaluation | Goals
+Examples
+Person recognition
+Loss on training data: MSE, IoU, cross -entropy, IoU
+Loss on unseen data: MSE, IoU, cross -entropy, IoU
+Metrics on unseen data: recall, precision, average precision
+Metrics on holdout data: accuracy, recall, precision 
+Metrics on “out -of-distribution” data: accuracy + financial consideration
+Metrics on downstream tasks: financial consideration
+Medical image diagnosis
+Loss on training data: MSE, IoU, cross -entropy, Dice
+Loss on unseen data: MSE, IoU, cross -entropy, Dice
+Metrics on unseen data: specificity -controlled sensitivity, Dice
+Metrics on holdout data: specificity -controlled sensitivity, Dice
+Metrics on “out -of-distribution” data: accuracy, specificity -controlled sensitivity, patient -cohort -defined
+Metrics on downstream tasks: outcome
+
+
+--- Page 9 ---
+Evaluation | Goals
+Overfitting and underfitting
+‒ Generalisation to unseen data
+‒ Underfitting
+e.g. better optimisation, larger model
+‒ Overfitting
+e.g. regularisation, model data
+
+
+--- Page 10 ---
+Hold -out Validation SetTraining Set
+Test Set
+Evaluation | Goals
+
+--- Page 11 ---
+Hold -out Test SetTraining Set
+Validation Set
+Evaluation | Goals
+
+--- Page 12 ---
+Evaluation | Goals
+Data leakage, aka information leak
+‒ Different data sets
+• Development set = training + validation set
+• Holdout set
+• “External” validation/test set
+• “Real -world” performance
+…
+‒ Evaluation is an estimation problem 
+• Goal is to estimate the model performance
+• Avoid “meta -overfitting” as much as possible
+• Test set distribution and target distribution
+Hold -out Test SetTraining Set
+Validation Set
+
+
+--- Page 13 ---
+Evaluation | DataEvaluation | Data
+
+--- Page 14 ---
+Evaluation | Data
+Planning
+The more the better! 
+
+--- Page 15 ---
+Evaluation | Data
+Planning
+Development set
+Training data -> for obtain adequate models
+ImageNet: 150 GB, ImageNet holds 1 million (bounding -box) labelled images for training and 50k images for validation, organised in 1k categories.
+Unet : The data set is provided by the EM segmentation with a set of 30 images (512x512 pixels) …
+Validation set -> for estimate performance on training -unseen data
+This is how refine/optimise models 
+e.g. hyperparameter tuning, architecture selecting
+Bootstrapping?
+Cross -validation 
+-Underestimate variance
+Random splits
+-Better estimate vs. computation
+Hold -out Test SetTraining Set
+Validation Set
+
+
+--- Page 16 ---
+Evaluation | Data
+Planning
+Test set
+Statistical significance, p -values, 
+Variance vs. required data size
+Power analysis
+Why deep learning papers do not report variance or p -values?
+Hold -out Test SetTraining Set
+Validation Set
+
+
+--- Page 17 ---
+Evaluation | Data
+Collection
+The initial data size
+When to collect more data
+During training: high training loss (always can overfit?)
+During development: lack of performance on validation set
+During evaluation: lack of performance on test set
+- Cost
+- Collect noisy/raw data
+- Data cleaning
+- Data labelling
+- Unlabelled data, e.g. semi -supervised learning
+- Methodology development, e.g. better regulariser
+Hold -out Test SetTraining Set
+Validation Set
+
+
+--- Page 18 ---
+Evaluation | Data
+Cleaning
+Examples
+Format
+Data quality, noise, error, missing data
+Labels
+Example: 
+ImageNet: starting 2006, crowdsourced, first release 2009, still errors frequently reported today
+~110 pairs of MR and ultrasound images from a trial, three senior imaging researchers several months 
+
+--- Page 19 ---
+Evaluation | Data
+Bias
+Sample bias (randomness) 
+Exclusion bias (design)
+Measurement bias (tools, observer)
+Social bias (e.g. gender, racial and their associated)
+Data governess
+Rights and time and geographic limitation, legitimacy, privacy, sensitivity
+Store, access and destruction 
+Trustworthiness
+Performance: reliability, safety and usability
+Design: fairness, security (including privacy -preservation) and transparency (including explainability and interpretability)
+
+--- Page 20 ---
+Evaluation | Data
+Active learning
+Ren, P., Xiao, Y., Chang, X., Huang, P.Y., Li, Z., Chen, X. and Wang, X., 2020. A survey of deep active learning. arXiv preprint arXiv:2009.00236 .
+
+
+--- Page 21 ---
+Evaluation | ModelsEvaluation | Models
+
+--- Page 22 ---
+Evaluation | Models
+Baseline models
+Image classification: VGG, resnet , EfficientNet …
+Sequence data: RNN with LSTM and attention, transformer 
+More specialised:
+Object detection: Mask -RCNN
+Segmentation: Unet
+Generative models: GANs, diffusion
+Training: SGD with momentum, Adam, minibatch depending on the available hardware, MSE/CE losses
+“No harm tricks”: some form of data augmentation, normalisation, batchnorm , small weight decay
+Cross -validation for learning rate, model size, and other hyperparameters* 
+Data: labelled, cleaned and partitioned
+Unsupervised learning?
+Deep reinforcement learning?
+
+--- Page 23 ---
+Evaluation | Models
+Hyperparameter tuning
+‒ Definition of hyperparameters
+‒ Search: grid search vs. random search
+‒ Non -gradient optimisers: GA, RL, meta -learning
+‒ Differentiable hyperparameters
+
+
+--- Page 24 ---
+Evaluation | Models
+AutoML
+- Hyperparameter tuning
+- Model selection
+……
+He, X., Zhao, K. and Chu, X., 2021. AutoML : A Survey of the State -of-the-Art.Knowledge -Based Systems ,212, p.106622.
+
+
+--- Page 25 ---
+Evaluation | ApplicationsEvaluation | Applications
+
+--- Page 26 ---
+Evaluation | Applications
+Deployment considerations
+‒Machine learning engineering 
+‒System testing
+‒Continuous learning 
+‒Local validation
+‒Hardware
+
+--- Page 27 ---
+Evaluation | Applications
+Computer vision
+Body temperature measuring
+
+
+--- Page 28 ---
+Evaluation | Applications
+Natural language processing
+Voice labelling for sports statistics
+
+
+--- Page 29 ---
+Evaluation | Applications
+Medical imaging
+CAD for prostate cancer on mpMR imaging
+
+
+--- Page 30 ---
+Evaluation | Applications
+Robotics
+Assisted ultrasound for fetal imaging
+Wang, S., Housden , J., Noh, Y., Singh, D., Singh, A., Skelton, E., Matthew, J., Tan, C., Back, J., Lindenroth, L. and Gomez, A., 2019, July. R obotic-assisted ultrasound 
+for fetal imaging: evolution from single -arm to dual -arm system. In Annual Conference Towards Autonomous Robotic Systems (pp. 27 -38). Springer, Cham.
+
+--- Page 31 ---
+‒Goals
+Performance, overfitting and data leakage, 
+‒Data
+Planning, cross -validation, collection, data cleaning, data bias, active learning
+‒Models
+Baseline models, hyperparameter tuning, autoML
+‒Applications
+Deployment considerations, computer vision, natural language processing, medical imaging, roboticsEvaluation
+
+--- Page 32 ---
+“Classical” machine learning methods
+‒ Linear regression, logistic regression
+‒ Support vector machine
+‒ Random forest
+Tools
+‒ Deep neural networks, T ensorFlow, PyT orch
+‒ Computer vision and natural language processing
+‒ Supervised learning with quality labeled (data) 
+Research
+‒ Advanced regularisation
+‒ Generative modelling
+‒ Unsupervised learning
+‒ Monte Carlo and approximate inference
+‒ Model interpretation
+‒ Meta -learning
+‒ Reinforcement learning
+……Deep Learning Basics | Remarks

@@ -1,0 +1,332 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+Deep Feedforward Neural NetworksDeep Feedforward Neural Networks
+
+--- Page 3 ---
+Biological and artificial neurons Deep Feedforward Neural Networks
+
+
+--- Page 4 ---
+Feedforward models 
+- from input to output without loops/cycles/recurrencyDeep Feedforward Neural Networks
+
+
+--- Page 5 ---
+- Multilayer Perceptron (MLP)
+- Anatomy of A Layer
+- Activation Functions
+- Architecture
+ Width and Depth | Branching and Joining | Skipping | Sampling | “Ignoring”
+- Architecture SearchDeep Feedforward Neural Networks
+
+
+--- Page 6 ---
+Deep Feedforward Neural Networks | MLPDeep Feedforward Neural Networks | MLP
+
+--- Page 7 ---
+Deep Feedforward Neural Networks | MLP
+𝑥1
+𝑥2
+𝑥3𝑦 𝑤1
+𝑤2
+𝑤3𝑥: Input  
+𝑦: Output  
+𝐰: Parameters/weights
+𝑦=𝜎෍
+𝑖=1𝑖=3
+𝑥𝑖w𝑖+𝑏=𝜎𝐰T𝐱+𝑏
+Activation function: 𝜎𝑧=1
+1+exp (−𝑧)Logistic regression
+
+
+--- Page 8 ---
+Deep Feedforward Neural Networks | MLP
+𝑥1
+𝑥2
+𝑥3𝑧11
+𝑧21
+𝑧31
+𝑧41𝑤110
+𝑤210
+𝑤310
+𝑦1𝑤111
+𝑤211
+𝑤311
+𝑤411Input → H1: i → j
+𝑧𝑗1=𝑔𝑗1෍
+𝑖=1𝑖=3
+𝑥𝑖𝑤𝑖𝑗0+𝑏𝑗1=𝑔𝑗1𝐰𝑗0𝑇𝒙+𝑏𝑗1
+H1 → Output: j → k
+𝑓𝐱,𝐖=𝑦𝑘=𝑔𝑘𝐰𝑘1𝑇𝐳1+𝑏𝑘 
+where 𝒛1=𝑧11,𝑧21,𝑧31,𝑧41𝑇,𝑘=1𝐼𝑛𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑖
+𝐻𝑖𝑑𝑑𝑒𝑛  𝑙𝑎𝑦𝑒𝑟  −𝑗
+𝑂𝑢𝑡𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑘Activation function: 𝜎→𝑔
+
+--- Page 9 ---
+Deep Feedforward Neural Networks | MLP
+𝑥1
+𝑥2
+𝑥3𝑧11
+𝑧21
+𝑧31
+𝑧41𝑤110
+𝑤210
+𝑤310
+𝑦1𝑤112
+𝑤422Input → H1: i → j
+z𝑗1=𝑔𝑗1𝐰𝑗0T𝐱+𝑏𝑗1
+H1 → H2: j → k
+z𝑘2=𝑔𝑘2𝐰𝑘1T𝐳1+𝑏𝑘2 𝐼𝑛𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑖𝐻𝑖𝑑𝑑𝑒𝑛  𝑙𝑎𝑦𝑒𝑟  −𝑗
+𝑂𝑢𝑡𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑙𝑧12
+𝑧22
+𝑧32
+𝑧42𝑤111
+𝑤441𝐻𝑖𝑑𝑑𝑒𝑛  𝑙𝑎𝑦𝑒𝑟  −𝑘
+𝑤340H2 → Output: k → l
+𝑦𝑙=𝑔𝑙𝐰𝑙2T𝐳2+𝑏𝑙2 
+𝑦2𝑤122
+
+--- Page 10 ---
+Deep Feedforward Neural Networks | Anatomy of A LayerDeep Feedforward Neural Networks | Anatomy of A Layer
+
+--- Page 11 ---
+A unit: ℎ=𝑔𝐰T𝐱+𝑏
+ℎ: Hidden layer &  output feature (vectors)
+𝐱: Input feature vector
+𝐰: Weights – network parameters
+𝑏: Bias 
+𝑔∙: Activation function
+A layer is a collection of units from the same input  Deep Feedforward Neural Networks | Anatomy of A Layer
+𝑥1
+𝑥2
+𝑥3𝑧11
+𝑧21
+𝑧31
+𝑧41𝑤110
+𝑤210
+𝑤310
+𝑦1𝑤112
+𝑤422𝐼𝑛𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑖𝐻𝑖𝑑𝑑𝑒𝑛  𝑙𝑎𝑦𝑒𝑟  −𝑗
+𝑂𝑢𝑡𝑝𝑢𝑡  𝑙𝑎𝑦𝑒𝑟  −𝑙𝑧12
+𝑧22
+𝑧32
+𝑧42𝑤111
+𝑤441𝐻𝑖𝑑𝑑𝑒𝑛  𝑙𝑎𝑦𝑒𝑟  −𝑘
+𝑤340𝑦2𝑤122
+𝐱 𝐳1𝐳𝟐𝐲
+
+--- Page 12 ---
+Deep Feedforward Neural Networks | Activation FunctionsDeep Feedforward Neural Networks | Activation Functions
+
+--- Page 13 ---
+Deep Feedforward Neural Networks | Activation Functions
+Nonlinearity?
+
+
+--- Page 14 ---
+Deep Feedforward Neural Networks | Activation Functions
+Nonlinearity
+𝑦=𝐰𝑗T𝐰𝑖T𝐱+𝐛𝑖+ 𝐛𝑗
+=𝐰𝑗T𝐰𝑖T𝐱+𝐰𝑗T𝐛𝑖+𝐛𝑗
+=෥𝐰T𝐱+ሚ𝐛
+
+
+--- Page 15 ---
+Deep Feedforward Neural Networks | Activation Functions
+𝑔𝑧=1
+1+𝑒−𝑧
+The sigmoid function Nonlinearity
+Range 𝟎,𝟏
+The squashing effect
+A “unit” usually has one activation value
+
+--- Page 16 ---
+For hidden units
+Logistic sigmoid  g𝑧=𝜎𝑧=1
+1+𝑒−𝑧
+Hyperbolic tangent  g𝑧=tanh 𝑧=2𝜎2𝑧−1
+Rectified linear unit ( ReLU ) g𝑧=max {0,𝑧}Deep Feedforward Neural Networks | Activation Functions
+
+
+--- Page 17 ---
+For hidden units
+Rectified linear unit ( ReLU ) gz=max {0,𝑧}Deep Feedforward Neural Networks | Activation Functions
+
+
+--- Page 18 ---
+For hidden unitsDeep Feedforward Neural Networks | Activation Functions
+
+
+--- Page 19 ---
+For output units
+Bernoulli output (logistic sigmoid): 𝑦=𝑔𝑧=1
+1+𝑒−𝑧 
+  
+Multinoulli  output ( softmax ): 𝑦𝑐=𝑔𝑧𝑐=exp (𝑧𝑐) 
+σ𝑗=1𝐶exp (𝑧𝑗)
+   
+→൝σ𝑗=1𝐶𝑦𝑐=1
+0≤𝑦𝑐≤1 
+ 
+Gaussian output Deep Feedforward Neural Networks | Activation Functions
+
+--- Page 20 ---
+Other activation functions
+Permutation -invariant, e.g. max, mean, min...
+Known specific range and distribution 
+e.g. displacement/velocity (optical flow, registration), function parameters (camera position, pose)Deep Feedforward Neural Networks | Activation Functions
+
+--- Page 21 ---
+Deep Feedforward Neural Networks | ArchitectureDeep Feedforward Neural Networks | Architecture
+
+--- Page 22 ---
+Width and depth
+How many layers?
+Universal approximation theorem
+A sufficiently -wide network approximates any “practically useful” functions
+The wider the better?
+The deeper the better?Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 23 ---
+Width and depth
+Why deep?
+Hierarchical representation learning, Empirical resultsDeep Feedforward Neural Networks | Architecture
+
+
+--- Page 24 ---
+Width and depth
+Why deep?
+Hierarchical representation learning, Empirical results, EfficiencyDeep Feedforward Neural Networks | Architecture
+
+
+--- Page 25 ---
+Size
+Number of parameters vs storage size ? 
+Memory consumption ?
+Trade -off between accuracy and size
+- “MobileNet ” & “ EfficientNet ”*Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 26 ---
+Scaling lawsDeep Feedforward Neural Networks | Architecture
+ChatGPT3 as an example
+•Large data sets (500 billion tokens, words in web/books/Wikipedia)
+•Large -scale (pre -)training (80k A100 -GPU hours, 9ys)
+•Large models (175B parameters)
+
+--- Page 27 ---
+Branching and joining
+- Multi -stream
+- Multi -task*
+- “Inception”
+- Different types of input, output/loss, and/or processing
+- The same activation or not, i.e. a sparse unit or a layerDeep Feedforward Neural Networks | Architecture
+
+
+--- Page 28 ---
+Branching and joining
+- Implementing branching with two sets of (non -)shared weights: 
+ ℎ1=𝑔𝐰1T𝐱+𝑏1 and ℎ2=𝑔𝐰2T𝐱+𝑏2
+- Implementing joining: 
+Dot product: 𝐡1∙𝐡2=𝐡1𝐡2cos𝜃 
+Concatenation vs. summation 
+𝐡1,𝐡2→𝐡1𝑇,𝐡2𝑇𝑇
+𝐡1,𝐡2→𝐡1+𝐡2Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 29 ---
+Skipping
+- Shortcuts, skip layers, residual connections
+- “U-Net”*Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 30 ---
+Skipping
+- Shortcuts, skip layers, residual connections
+- “U-Net”*
+- “ResNet ”*Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 31 ---
+Sampling
+- Down -sampling for encoding ?
+- “AlexNet ” & “VGG”
+- Up-sampling for decoding ?
+- “U-Net” & “Autoencoder”
+- Sampling for convolution*Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 32 ---
+Sampling
+- Implement vector down -sampling: averaging, matrix multiplication
+- Implement vector up -sampling: matrix multiplication, interpolation ?
+ℎ𝑛=𝑔𝐰𝑛T𝐱+𝑏𝑛
+ℎ1
+⋮
+ℎ𝑁=𝑔𝐰1T𝐱+𝑏1
+⋮
+𝐰𝑁T𝐱+𝑏𝑁=𝑔𝐰1… 𝐰𝑁𝑇𝐱+𝑏1… 𝑏𝑁𝑇 
+𝐡𝑁×1=𝐖𝑁×𝑀𝐱𝑀×1+𝐛𝑁×1
+- Implement feature map sampling*Deep Feedforward Neural Networks | Architecture
+
+--- Page 33 ---
+“Ignoring”
+𝑓𝑥1,𝑥2,𝑥3,…𝑥𝑛≈𝑔ℎ𝑥1,ℎ𝑥2,ℎ𝑥3,…ℎ𝑥𝑛Deep Feedforward Neural Networks | Architecture
+
+--- Page 34 ---
+“Ignoring”
+- Permutation -invariant
+𝑓𝑥1,𝑥2,𝑥3,…𝑥𝑛≈𝑔ℎ𝑥1,ℎ𝑥2,ℎ𝑥3,…ℎ𝑥𝑛
+- “PointNet ”
+max, min, mean…
+- Translation -invariant* (pooling, convolution)Deep Feedforward Neural Networks | Architecture
+
+
+--- Page 35 ---
+Attention Mechanism*
+
+--- Page 36 ---
+Deep Feedforward Neural Networks | Architecture SearchDeep Feedforward Neural Networks | Architecture Search
+
+--- Page 37 ---
+Hyperparameters
+- Predefined
+- Might not be optimisable or should not be optimised? 
+- e.g. degree of polynomial, NN architecture choice (width, depth, branches…)
+Hyperparameter tuning in AutoMLDeep Feedforward Neural Networks | Architecture Search
+
+--- Page 38 ---
+Hyperparameter search
+Training -validation -test 3 -way split
+Grid search vs. random search
+As an optimisation, 
+e.g. evolution algorithms
+- “EfficientNet ”*Deep Feedforward Neural Networks | Architecture Search
+
+--- Page 39 ---
+Meta -learning | reinforcement learningDeep Feedforward Neural Networks | Architecture Search
+
+
+--- Page 40 ---
+Meta -learning | differentiable architecture search
+- “DARTS”Deep Feedforward Neural Networks | Architecture Search
+
+
+--- Page 41 ---
+- Multilayer Perceptron (MLP)
+- Anatomy of A Layer
+- Activation Functions
+- Architecture
+ Width and Depth | Branching and Joining | Skipping | Sampling | “Ignoring”
+- Architecture SearchDeep Feedforward Neural Networks
+
+
+--- Page 42 ---
+Deep Feedforward Neural Networks
+Using a fully -connected network for the “image classification” tutorial

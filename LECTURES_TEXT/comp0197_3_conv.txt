@@ -1,0 +1,496 @@
+--- Page 1 ---
+Department of Computer Science
+COMP 0197 : Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+Convolutional Neural NetworksConvolutional Neural Networks
+
+--- Page 3 ---
+Convolutional Neural Networks
+Discrete convolution
+
+
+--- Page 4 ---
+𝑥1𝑥4𝑥7
+𝑥2𝑥5𝑥8
+𝑥3𝑥6𝑥9∗𝑘1𝑘3
+𝑘2𝑘4=෍෍𝑥1𝑘1𝑥4𝑘3
+𝑥2𝑘2𝑥5𝑘4෍෍𝑥4𝑘1𝑥7𝑘3
+𝑥5𝑘2𝑥8𝑘4
+෍෍𝑥2𝑘1𝑥5𝑘3
+𝑥3𝑘2𝑥6𝑘4෍෍𝑥5𝑘1𝑥8𝑘3
+𝑥6𝑘2𝑥9𝑘4
+=𝑥1𝑘1+𝑥2𝑘2+𝑥4𝑘3+𝑥5𝑘4𝑥4𝑘1+𝑥5𝑘2+𝑥7𝑘3+𝑥8𝑘4
+𝑥2𝑘1+𝑥3𝑘2+𝑥5𝑘3+𝑥6𝑘4𝑥5𝑘1+𝑥6𝑘2+𝑥8𝑘3+𝑥9𝑘4
+𝑥1
+𝑥2
+𝑥3
+𝑥4
+𝑥5
+𝑥6
+𝑥7
+𝑥8
+𝑥9=𝑥1𝑘1+𝑥2𝑘2+𝑥4𝑘3+𝑥5𝑘4
+𝑥2𝑘1+𝑥3𝑘2+𝑥5𝑘3+𝑥6𝑘4
+𝑥4𝑘1+𝑥5𝑘2+𝑥7𝑘3+𝑥8𝑘4
+𝑥5𝑘1+𝑥6𝑘2+𝑥8𝑘3+𝑥9𝑘4Convolutional Neural Networks
+
+--- Page 5 ---
+𝑥1𝑥4𝑥7
+𝑥2𝑥5𝑥8
+𝑥3𝑥6𝑥9∗𝑘1𝑘3
+𝑘2𝑘4=෍෍𝑥1𝑘1𝑥4𝑘3
+𝑥2𝑘2𝑥5𝑘4෍෍𝑥4𝑘1𝑥7𝑘3
+𝑥5𝑘2𝑥8𝑘4
+෍෍𝑥2𝑘1𝑥5𝑘3
+𝑥3𝑘2𝑥6𝑘4෍෍𝑥5𝑘1𝑥8𝑘3
+𝑥6𝑘2𝑥9𝑘4
+=𝑥1𝑘1+𝑥2𝑘2+𝑥4𝑘3+𝑥5𝑘4𝑥4𝑘1+𝑥5𝑘2+𝑥7𝑘3+𝑥8𝑘4
+𝑥2𝑘1+𝑥3𝑘2+𝑥5𝑘3+𝑥6𝑘4𝑥5𝑘1+𝑥6𝑘2+𝑥8𝑘3+𝑥9𝑘4
+𝑘1𝑘20𝑘3𝑘40000
+0𝑘1𝑘20𝑘3𝑘4000
+000𝑘1𝑘20𝑘3𝑘40
+0000𝑘1𝑘20𝑘3𝑘4𝑥1
+𝑥2
+𝑥3
+𝑥4
+𝑥5
+𝑥6
+𝑥7
+𝑥8
+𝑥9=𝑥1𝑘1+𝑥2𝑘2+𝑥4𝑘3+𝑥5𝑘4
+𝑥2𝑘1+𝑥3𝑘2+𝑥5𝑘3+𝑥6𝑘4
+𝑥4𝑘1+𝑥5𝑘2+𝑥7𝑘3+𝑥8𝑘4
+𝑥5𝑘1+𝑥6𝑘2+𝑥8𝑘3+𝑥9𝑘4Convolutional Neural Networks
+
+--- Page 6 ---
+Convolutional Neural Networks
+Convolution and cross -correlation
+Intuition
+Translation -invariance, Parameter sharing, Sparse weights, Infinitely strong prior
+Sampling
+Pooling, Strides, Interpolation, Un -pooling, Transpose convolution
+Anatomy of a convolutional layer
+Kernels
+Dimensionality, receptive field, shape and size, kernel constraints, padding, depthwise  separable convolution 
+Convolution arithmetic
+Applied architectures
+
+--- Page 7 ---
+Convolutional Neural Networks | Convolution and Cross -CorrelationConvolutional Neural Networks | Convolution and Cross -Correlation
+
+--- Page 8 ---
+Convolutional Neural Networks | Convolution and Cross -Correlation
+Convolution 
+Cross -correlation
+
+
+--- Page 9 ---
+Convolutional Neural Networks | IntuitionConvolutional Neural Networks | Intuition
+
+--- Page 10 ---
+Convolutional Neural Networks | Intuition
+Translation invariance
+
+
+--- Page 11 ---
+Convolutional Neural Networks | Intuition
+Translation invariance
+
+--- Page 12 ---
+Convolutional Neural Networks | Intuition
+Translation invariance
+
+--- Page 13 ---
+Convolutional Neural Networks | Intuition
+Parameter sharing
+Efficiency
+Regularisation effect*
+𝑤1𝑤20𝑤3𝑤40000
+0𝑤1𝑤20𝑤3𝑤4000
+000𝑤1𝑤20𝑤3𝑤40
+0000𝑤1𝑤20𝑤3𝑤4𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9=𝑥1𝑤1+𝑥2𝑤2+𝑥4𝑤3+𝑥5𝑤4
+𝑥2𝑤1+𝑥3𝑤2+𝑥5𝑤3+𝑥6𝑤4
+𝑥4𝑤1+𝑥5𝑤2+𝑥7𝑤3+𝑥8𝑤4
+𝑥5𝑤1+𝑥6𝑤2+𝑥8𝑤3+𝑥9𝑤4
+𝑤1,1𝑤1,2𝑤1,3𝑤1,4𝑤1,5𝑤1,6𝑤1,7𝑤1,8𝑤1,9
+𝑤2,1𝑤2,2𝑤2,3𝑤2,4𝑤2,5𝑤2,6𝑤2,7𝑤2,8𝑤2,9
+𝑤3,1𝑤3,2𝑤3,3𝑤3,4𝑤3,5𝑤3,6𝑤3,7𝑤3,8𝑤3,9
+𝑤4,1𝑤4,2𝑤4,3𝑤4,4𝑤4,5𝑤4,6𝑤4,7𝑤4,8𝑤4,9𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9
+
+
+--- Page 14 ---
+Convolutional Neural Networks | Intuition
+Sparse weights
+Memory 
+Computation 
+Statistical efficiency
+𝑤1𝑤20𝑤3𝑤40000
+0𝑤1𝑤20𝑤3𝑤4000
+000𝑤1𝑤20𝑤3𝑤40
+0000𝑤1𝑤20𝑤3𝑤4𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9=𝑥1𝑤1+𝑥2𝑤2+𝑥4𝑤3+𝑥5𝑤4
+𝑥2𝑤1+𝑥3𝑤2+𝑥5𝑤3+𝑥6𝑤4
+𝑥4𝑤1+𝑥5𝑤2+𝑥7𝑤3+𝑥8𝑤4
+𝑥5𝑤1+𝑥6𝑤2+𝑥8𝑤3+𝑥9𝑤4
+𝑤1,1𝑤1,2𝑤1,3𝑤1,4𝑤1,5𝑤1,6𝑤1,7𝑤1,8𝑤1,9
+𝑤2,1𝑤2,2𝑤2,3𝑤2,4𝑤2,5𝑤2,6𝑤2,7𝑤2,8𝑤2,9
+𝑤3,1𝑤3,2𝑤3,3𝑤3,4𝑤3,5𝑤3,6𝑤3,7𝑤3,8𝑤3,9
+𝑤4,1𝑤4,2𝑤4,3𝑤4,4𝑤4,5𝑤4,6𝑤4,7𝑤4,8𝑤4,9𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9
+
+
+--- Page 15 ---
+Convolutional Neural Networks | Intuition
+“Infinitely strong ” prior
+Underfitting
+𝑤1𝑤20𝑤3𝑤40000
+0𝑤1𝑤20𝑤3𝑤4000
+000𝑤1𝑤20𝑤3𝑤40
+0000𝑤1𝑤20𝑤3𝑤4𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9=𝑥1𝑤1+𝑥2𝑤2+𝑥4𝑤3+𝑥5𝑤4
+𝑥2𝑤1+𝑥3𝑤2+𝑥5𝑤3+𝑥6𝑤4
+𝑥4𝑤1+𝑥5𝑤2+𝑥7𝑤3+𝑥8𝑤4
+𝑥5𝑤1+𝑥6𝑤2+𝑥8𝑤3+𝑥9𝑤4
+𝑤1,1𝑤1,2𝑤1,3𝑤1,4𝑤1,5𝑤1,6𝑤1,7𝑤1,8𝑤1,9
+𝑤2,1𝑤2,2𝑤2,3𝑤2,4𝑤2,5𝑤2,6𝑤2,7𝑤2,8𝑤2,9
+𝑤3,1𝑤3,2𝑤3,3𝑤3,4𝑤3,5𝑤3,6𝑤3,7𝑤3,8𝑤3,9
+𝑤4,1𝑤4,2𝑤4,3𝑤4,4𝑤4,5𝑤4,6𝑤4,7𝑤4,8𝑤4,9𝑥1
+𝑥2𝑥3
+𝑥4
+𝑥5𝑥6𝑥7
+𝑥8
+𝑥9
+
+
+--- Page 16 ---
+Convolutional Neural Networks | SamplingConvolutional Neural Networks | Sampling
+
+--- Page 17 ---
+Convolutional Neural Networks | Sampling
+Pooling
+- Max pooling
+- Average pooling
+Invariance
+No learnable parameters
+As one of the de facto trio for down -sampling
+    Conv weight -> activation -> pooling  
+    Down -sampling due to moving windows with strides
+ 
+
+
+--- Page 18 ---
+Convolutional Neural Networks | Sampling
+Strides for down -sampling
+- Strides > 1
+- Pooling
+- Convolution with strides also down -samples (with learnable parameters)
+ 
+
+
+--- Page 19 ---
+Convolutional Neural Networks | Sampling
+Interpolation for down -sampling and up -sampling
+Bilinear, bicubic, spline. 
+ 
+
+
+--- Page 20 ---
+Convolutional Neural Networks | Sampling
+Interpolation for down -sampling and up -sampling
+Is bilinear interpolation a linear operation?
+ 
+
+
+--- Page 21 ---
+Convolutional Neural Networks | Sampling
+“Un-pooling ” for up -sampling
+e.g. a fixed position for the max
+and zeros everywhere else
+ 
+
+
+--- Page 22 ---
+Convolutional Neural Networks | Sampling
+Transpose convolution
+- Fractionally strided  convolution
+- Deconvolution
+- Up-sampling with parameters
+𝐲𝑁×1=𝐖𝑁×𝑀𝐱𝑀×1
+𝐲=𝐖𝐱
+Diagonal -constant Toeplitz matrix
+𝑊𝑖,𝑗=𝐶𝑜𝑛𝑠𝑡𝑖,𝑗
+෡𝑊𝑗,𝑖=𝐶𝑜𝑛𝑠𝑡𝑖,𝑗
+The reverse of convolution
+෡𝐖T𝐲=𝐱
+ 
+
+
+--- Page 23 ---
+Convolutional Neural Networks | Sampling
+Transpose convolution
+ 
+Transpose convolution vs. conv + interpolation, for up -sampling?
+
+--- Page 24 ---
+Convolutional Neural Networks | Anatomy of a Convolutional LayerConvolutional Neural Networks | Anatomy of a Convolutional Layer
+
+--- Page 25 ---
+Convolutional Neural Networks | Anatomy of a Convolutional Layer
+Tensors
+Input/output feature maps
+Tensor for 2D feature maps
+N 𝗑 H 𝗑 W 𝗑 C (T ensorFlow)
+N 𝗑 C 𝗑 H 𝗑 W (PyT orch )
+N: no. of data in a minibatch (batch size)
+H: height of feature map
+W: width of feature map
+Tensor for 1D feature vector
+N 𝗑 L 𝗑 C (T ensorFlow)
+N 𝗑 C 𝗑 L (PyT orch )
+L: length of feature vector
+Tensor for 3D feature tensor
+N 𝗑 D 𝗑 H 𝗑 W 𝗑 C (T ensorFlow)
+N 𝗑 C 𝗑 D 𝗑 H 𝗑 W (PyT orch )
+D: depth of feature tensor
+ F1
+F3F2O2
+O4O3O1
+O5
+
+--- Page 26 ---
+Convolutional Neural Networks | Anatomy of a Convolutional Layer
+“Fully -connected ” convolutions
+ Input feature maps
+(channels)Output feature maps 
+(channels)
+Convolution kernelsF1
+F3F2O2
+O4O3O1
+O5
+
+--- Page 27 ---
+Convolutional Neural Networks | KernelsConvolutional Neural Networks | Kernels
+
+--- Page 28 ---
+Convolutional Neural Networks | Kernels
+Dimensionality
+1D
+2D
+3D
+
+
+--- Page 29 ---
+Convolutional Neural Networks | Kernels
+Receptive field
+neuroscience / physics
+
+
+--- Page 30 ---
+Convolutional Neural Networks | Kernels
+Receptive field
+Fully -connected layers vs. convolutional layers vs. convolution with strides*
+
+
+--- Page 31 ---
+Convolutional Neural Networks | Kernels
+Receptive field
+Dilated kernels ( Atrous  convolution)
+
+
+--- Page 32 ---
+Convolutional Neural Networks | Kernels
+Shape and size
+- Dilated
+- Adaptive*
+- Lower -dimensional 2.5D kernels*
+- VGG: 3x3 kernels
+- Bottleneck 1x1 kernels vs. fully -connected layers
+
+
+--- Page 33 ---
+Convolutional Neural Networks | Kernels
+Shape and size
+- 1x1 kernels
+- “Channel -wise ” linear projection (fully -connected layer)
+- Dimensionality  reduction  for information  “bottleneck ” layer 
+- Upsampling
+F1
+F3F2O2
+O4O3O1
+O5
+
+--- Page 34 ---
+Convolutional Neural Networks | Kernels
+Kernel constraints
+- Soft constraints: Regularise , e.g. L2-norm*
+- Hard constraint: MaxNorm *
+
+--- Page 35 ---
+Convolutional Neural Networks | Kernels
+Padding
+No padding, arbitrary padding , half padding , full padding
+- No strides
+- With strides*
+- Transpose*
+- Dilated*
+https://github.com/vdumoulin/conv_arithmetic
+
+
+--- Page 36 ---
+Convolutional Neural Networks | Kernels
+Depthwise  separable kernels
+- Separable convolution
+10−1
+20−2
+10−1=1
+2
+1∗10−1
+𝐊=𝐮∗𝐯
+I∗𝐊=I∗𝐮∗𝐯 (associativity )
+Computational complexity
+𝑂𝑀×𝑁×3×3→𝑂𝑀×𝑁×3+3
+𝑂𝑀×𝑁×𝑚×𝑛→𝑂(𝑀×𝑁×𝑚+𝑛)Singular value decomposition
+𝐊=𝐮1𝐮2𝐮3𝑆100
+0𝑆20
+00𝑆3𝐯1𝐯2𝐯3T
+If rank𝐊=1 (test the number of non -singular values / 
+linearly -independent vectors)
+𝐊=𝑆1𝐮1𝐯1T=𝑆1𝐮1∗𝐯1T (definition of convolution)
+Reduced degrees of freedom from 9 to 6
+
+--- Page 37 ---
+Convolutional Neural Networks | Kernels
+Depthwise  separable kernels
+- Revisit the “normal ” convolutional layer
+Input feature 
+maps
+(channels)Output feature 
+maps (channels)
+F1
+F3F2O2
+O4O3O1
+O5(3×3)×3×5 convolution kernels, 135 weights 
+v.s.
+(1×1)×3×5 convolution kernels, 15 weights
+
+--- Page 38 ---
+Convolutional Neural Networks | Kernels
+Depthwise  separable kernels
+- Channel -wise separable convolutional layer
+Input feature 
+maps
+(channels)Output feature 
+maps (channels)
+(3×3)×3 convolution kernels, 27 weights
++
+(1×1)×3×5 convolution kernels, 15 weightsF1
+F3F2O2
+O4O3O1
+O5
+
+--- Page 39 ---
+Convolutional Neural Networks | Kernels
+Depthwise  separable kernels
+- (3×3)×3×5=135 vs. (3×3)×3 +(1×1)×3×5=42
+- (5×5)×64×128=204,800 vs. (5×5)×64 +(1×1)×64×128=9,792
+- Model scaling 
+ * Width – number of (input and output) channels
+ * Depth – number of layers
+ * Resolution – feature map size
+- “MobileNet ”, scaling vs. performance
+- “EfficientNet ”, neural architecture search 
+
+--- Page 40 ---
+Convolutional Neural Networks | Convolution ArithmeticConvolutional Neural Networks | Convolution Arithmetic
+
+--- Page 41 ---
+Convolutional Neural Networks | Convolution Arithmetic
+Dumoulin, V. and Visin , F., 2016 . 
+A guide to convolution arithmetic for deep learning. 
+arXiv  preprint arXiv: 1603.07285 .
+https://github.com/vdumoulin/conv_arithmetic
+Things need to consider
+- Input/output feature map size and even/odd
+- Kernel size and even/odd
+- Strides
+- Padding
+- Kernel dilation rate
+- Transpose convolution
+- Pooling
+
+--- Page 42 ---
+Convolutional Neural Networks | Applied ArchitecturesConvolutional Neural Networks | Applied Architectures
+
+--- Page 43 ---
+Convolutional Neural Networks | Applied Architectures
+AlexNet
+
+
+--- Page 44 ---
+Convolutional Neural Networks | Applied Architectures
+VGG
+
+
+--- Page 45 ---
+Convolutional Neural Networks | Applied Architectures
+Inception
+
+
+--- Page 46 ---
+Convolutional Neural Networks | Applied Architectures
+ResNet
+DenseNet
+
+--- Page 47 ---
+Convolutional Neural Networks | Applied Architectures
+EfficientNet
+
+
+--- Page 48 ---
+Convolutional Neural Networks | Applied Architectures
+UNet
+
+
+--- Page 49 ---
+Convolutional Neural Networks
+Convolution and cross -correlation
+Intuition
+Translation -invariance, Parameter sharing, Sparse weights, Infinitely strong prior
+Sampling
+Pooling, Strides, Interpolation, Un -pooling, Transpose convolution
+Anatomy of a convolutional layer
+Kernels
+Dimensionality, receptive field, shape and size, kernel constraints, padding, depthwise  separable convolution 
+Convolution arithmetic
+Applied architectures
+
+--- Page 50 ---
+Deep Feedforward Neural Networks
+Using a different CNN for the “image classification ” tutorial
+Adding/reducing a resolution level in the “image segmentation ” 
+tutorial

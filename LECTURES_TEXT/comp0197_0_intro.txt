@@ -1,0 +1,137 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+Lectures
+Labs (Hands -on sessions / Office hours)
+The module repository 
+AssessmentCOMP0197: Applied Deep Learning
+
+--- Page 3 ---
+Applied Deep Learning | LecturesApplied Deep Learning | Lectures
+
+--- Page 4 ---
+UCL Weeks 20 -24 (first 10 lectures, continued after reading week):
+- Deep feedforward neural networks: architecture
+- Deep feedforward neural networks: training
+- Convolutional neural networks
+- Sequence modelling
+- Regularisation
+- EvaluationApplied Deep Learning | Lectures
+
+
+--- Page 5 ---
+UCL Week 26 Assessment:
+The same lecture time & room, for clarification and further explanation for the 
+coursework and group work
+More on this laterApplied Deep Learning | Lectures
+
+
+--- Page 6 ---
+Applied Deep Learning | LabsApplied Deep Learning | Labs
+
+--- Page 7 ---
+UCL Week 27, 28 (TA -led, bookable) hands -on sessions / labs:
+The same lecture times & rooms - Bring your laptops please!
+- Development environment and tools
+- TensorFlow / PyTorch  tutorials 
+- Module repository tutorials
+- CV / NLP applications
+- Assessment Q&AApplied Deep Learning | Labs
+
+
+--- Page 8 ---
+Office hour
+9:00 -10:00am Wednesdays, at Charles Bell house 
+Please book before you visit! Applied Deep Learning | Labs
+
+
+--- Page 9 ---
+TutorsApplied Deep Learning | Labs
+Yolanne  Lee 
+(Lead TA)
+Franciszek NowakYaxi Chen 
+(Lead TA)
+Weixi Yi Yucheng Tang 
+Dr Andre Altmann 
+(Deputy module lead)
+
+--- Page 10 ---
+Computing facilities
+- Laptops (Linux, WSL2, Mac, ChromeOS), 
+- Alternatives: CSRW, other UCL/CS HPCs
+- GPUs*
+- Jupyter  notebook and Colab*
+Development environment
+- Python
+- TensorFlow and PyTorch  (the official tutorials as formative assessments)
+- micromamba
+- Module repository and available technical supportApplied Deep Learning | Labs
+
+
+--- Page 11 ---
+Applied Deep Learning | The Module Repository Applied Deep Learning | The Module Repository 
+
+--- Page 12 ---
+github.com/YipengHu/COMP0197
+The “/docs” folder
+- Links to tutorials for Python
+- Links to tutorials for TensorFlow and PyTorch
+- Links to install “supported” development tools, Linux / WSL2 / MacOS*, Micromamba , VSC
+- Reading list
+- The textbooksApplied Deep Learning | The Module Repository 
+
+
+--- Page 13 ---
+github.com/ YipengHu /COMP0197
+The “/tutorials” folder
+- CNNs for image classification
+- CNNs for semantic segmentation
+- RNNs for text classification
+- RNNs for character generation
+- VAE 
+- GAN
+- TransformerApplied Deep Learning | The Module Repository 
+
+
+--- Page 14 ---
+Applied Deep Learning| AssessmentApplied Deep Learning | Assessment
+
+--- Page 15 ---
+Formative assessment (not compulsory, not formally assessed)
+- Questions and challenges in the tutorials
+- Tutorials for TensorFlow and PyTorch
+- Tutorials for development tools
+- Feedback from tutors
+Be hands on!Applied Deep Learning | Assessment
+
+
+--- Page 16 ---
+Assessed components
+Component 1  – Coursework (individual) 50%
+Release: Week 26 (the week after the reading week)
+Submission: Week 30
+Component 2 - Project (group) 25% - in person, viva -style
+Release: Week 26 
+Submission: Week 30 (last two lectures in the last week)
+Component 3 - Report (individual) 25% - implementing and summarising the group work
+Release: Week 26
+Submission: Week 34Applied Deep Learning | Assessment
+Times are preliminary and will be confirmed 
+with Moodle announcement emails!
+
+--- Page 17 ---
+What to be assessed
+- DL algorithms, evaluation and application development and DL problem -solving
+- Good programming and development practice
+- Code and report
+- Work with others (in the group work)
+Week 27 – Discussion during the lectureApplied Deep Learning | Assessment
+
+
+--- Page 18 ---
+Enjoy applying deep learning!COMP0197: Applied Deep Learning
+Be hands -on!

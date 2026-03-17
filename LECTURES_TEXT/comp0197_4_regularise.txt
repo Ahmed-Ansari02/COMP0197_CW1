@@ -1,0 +1,385 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+RegularisationRegularisation
+
+--- Page 3 ---
+Model complexity, capacity, expressibility , generalisability
+Example: 
+𝑦=𝑓𝑥;𝜃=𝑤3𝑥3+𝑤2𝑥2+𝑤1𝑥+𝑤0
+Overfitting and underfittingRegularisation
+
+
+--- Page 4 ---
+Regularisation
+Linear polynomial:  𝑦=𝑓𝑥;𝐰=σ𝑚=0𝑀𝑤𝑚𝑥𝑚
+Mean -square -error (MSE) as loss:  𝓁𝜃=1
+𝑁σ𝑛=1𝑁𝑦𝑛−𝑡𝑛2
+L2-Norm (weight -decay): 𝐰2=σ𝑚=0𝑀𝑤𝑚2=𝑤02+𝑤12+𝑤22+⋯
+Hyperparameter: λ
+Regularised loss:  ෨𝓁𝜃=𝓁𝜃+λ
+2𝐰2
+Solution
+Least -square solution
+Gradient -descentRegularisation 
+
+
+--- Page 5 ---
+Generalisability  vs. dataset size
+‒Purpose of regularisation
+‒Approaches to regularising  deep neural networksRegularisation
+
+
+--- Page 6 ---
+‒Training strategies
+Early stopping, curriculum learning, data resampling.
+‒Data augmentation
+Random data transformation, affinity and diversity
+‒Invariance  and normalisation
+Spatial transformer networks, batch normalisation, reparameterization
+‒Parameter constraints
+Parameter norms, sparse representation, parameter sharing, multi -task, semi -supervised
+‒Unsupervised learning and generative modelling
+Autoencoder, generative adversarial network
+‒Randomness
+Noise, dropout
+‒Model combining
+Model averaging, ensemble, bagging/bootstrap aggregating, boostingRegularisation
+
+--- Page 7 ---
+Regularisation | Training StrategiesRegularisation | Training Strategies
+
+--- Page 8 ---
+Regularisation | Training Strategies
+‒Early stopping
+
+
+--- Page 9 ---
+Regularisation | Training Strategies
+‒Curriculum learning
+1. Sorting example difficulty (e.g. task complexity, measured by number of classes)
+2. Pacing the curriculum learning (e.g. data -resampling)
+Wang, X., Chen, Y. and Zhu, W., 2021. A survey on curriculum learning. IEEE Transactions on Pattern Analysis and Machine Intelligence .
+
+--- Page 10 ---
+Regularisation | Training Strategies
+‒Data resampling
+‒ Stochastic (minibatch) gradient descent, sampling without replacement
+‒ Data resampling, e.g. up/down -sampling for imbalanced classes, similar to weighted loss 𝓁𝐰𝐲𝑛,𝐭𝑛;𝜔𝑛=1
+𝑁σ𝑛=1𝑁𝜔𝑛𝑑𝐲𝑛,𝐭𝑛
+‒ Empirical risk minimisation
+• Data (generating) distribution ： 𝔼𝒙,𝑦~𝑝𝑑𝑎𝑡𝑎𝓁𝑓𝒙,𝜽,𝑦
+• Training data distribution ： 𝔼𝒙,𝑦~ො𝑝𝑑𝑎𝑡𝑎𝓁𝑓𝒙,𝜽,𝑦
+• Empirical risk, e.g. minibatch ： 𝔼𝒙,𝑦~ො𝑝𝑑𝑎𝑡𝑎 𝒙,𝑦𝓁𝑓𝒙,𝜽,𝑦=1
+𝑀σ𝑚=1𝑀𝓁𝑓𝒙𝑚,𝜽,𝑦𝑚
+i.e. Ƹ𝑝𝑑𝑎𝑡𝑎 𝒙,𝑦=1
+𝑀σ𝑚=1𝑀𝛿𝒙=𝒙𝑚,𝑦=𝑦𝑚
+• Approximate data distribution using vicinity distribution: ：Ƹ𝑝𝑣𝒙,𝑦=1
+𝑀σ𝑚=1𝑀𝑣෥𝒙,෤𝑦𝒙𝑚,𝑦𝑚
+      e.g. 𝑣෥𝒙,෤𝑦𝒙𝑚,𝑦𝑚=𝒩෥𝒙−𝒙𝑚𝛿𝑦=𝑦𝑚
+‒ Consider what the “target” test data distribution is
+
+--- Page 11 ---
+Regularisation | Training Strategies
+‒“mixup ”
+Ƹ𝑝𝑑𝑎𝑡𝑎 𝒙,𝑦=1
+𝑀෍
+𝑚=1𝑀
+𝛿𝒙=𝒙𝑚,𝑦=𝑦𝑚
+Ƹ𝑝𝑣𝒙,𝑦=1
+𝑀σ𝑚=1𝑀𝑣෥𝒙,෤𝑦𝒙𝑚,𝑦𝑚 =1
+𝑀σ𝑚=1𝑀𝒩෥𝒙−𝒙𝑚𝛿𝑦=𝑦𝑚 - adding Gaussian noise to data
+Ƹ𝑝𝜇𝒙,𝑦=1
+𝑀σ𝑚=1𝑀𝜇෥𝒙,෤𝑦𝒙𝑚,𝑦𝑚, 
+ where  𝜇෥𝒙,෤𝑦𝒙𝑚,𝑦𝑚=1
+𝑁σ𝑛=1𝑁𝔼𝛿෥𝒙=𝜆𝒙𝑚+1−𝜆𝒙𝑛,෤𝑦=𝜆𝑦𝑚+1−𝜆𝑦𝑛 - minimising empirical vicinal risk, i.e. 
+mixup
+෥𝒙=𝜆𝒙𝑚+1−𝜆𝒙𝑛
+෤𝑦=𝜆𝑦𝑚+1−𝜆𝑦𝑛
+‒Data augmentation
+
+
+--- Page 12 ---
+Regularisation | Data AugmentationRegularisation | Data Augmentation
+
+--- Page 13 ---
+Regularisation | Data Augmentation
+‒Random data transformation
+‒ Colour/intensity/contrast space
+‒ Imaging -specific parameters
+• e.g. photometric transformation (luminance, illuminance, flux, intensity…), 
+• bias field for MR, 
+• perspective transformation
+‒  Spatial  transformation
+• Geometric: flipping, cropping, rotation
+• Affine
+• Nonlinear deformation
+‒ (Unsupervised) generative models* 
+
+
+--- Page 14 ---
+Regularisation | Data Augmentation
+‒Affinity and diversity
+• Affinity quantifies how much an augmentation shifts the training data distribution from that learned by a model. 
+e.g. difference in validation accuracies due to augmentation
+• Diversity quantifies the complexity of the augmented data with respect to the model and learning procedure.
+e.g. expected training loss due to augmentation
+‒ Other definitions*
+Gontijo -Lopes, R., Smullin , S.J., Cubuk , E.D. and Dyer, E., 2020. Affinity and diversity: Quantifying mechanisms of data augmentation. arXiv  preprint arXiv:2002.08973 .
+
+
+--- Page 15 ---
+Regularisation | Invariance and NormalisationRegularisation | Invariance and Normalisation
+
+--- Page 16 ---
+Regularisation | Invariance and Normalisation
+‒Spatial transformer networks
+“Random transformation in training a model = encouraging the model invariant to the transformation”
+
+
+--- Page 17 ---
+Regularisation | Invariance and Normalisation
+‒Batch normalisation
+• Normalise features to a standard Normal distribution within mini -batch
+• Learnable parameters for linearly transforming maintaining expressibility
+• Makes bias redundant in previous network layers
+• Use population statistics during inference
+• Benefits
+• Introduce both random additive and multiplicative noise during training
+• Reduce inter -layer dependency
+• Batch/layer/instance/group normalization
+• BN for CNN and LN for RNN?
+• A form of re -parameterisation of layer activations
+ ො𝐱=𝐱−𝜇
+𝜎
+
+--- Page 18 ---
+Regularisation | Invariance and Normalisation
+‒Weight normalisation
+𝐰=𝑔
+𝐯𝐯
+‒ Input normalisation
+‒ Label normalisation – data scaling
+‒ Permutation invariance
+‒ Translation invariance
+…
+
+--- Page 19 ---
+Regularisation | Parameter ConstraintsRegularisation | Parameter Constraints
+
+--- Page 20 ---
+Regularisation | Parameter Constraints
+‒Parameter norms
+‒ Weight decay by penalising  L2- and L1 -norms 
+‒ Difference between L2 - and L1 -norms
+‒ L2 norm gradient scales with w, therefore less likely to become zero, i.e. sparsity.
+
+
+--- Page 21 ---
+Regularisation | Parameter Constraints
+‒Parameter sharing
+‒ CNN
+‒ RNN
+‒ Tiring
+‒ Multi -task learning*
+‒ Semi -supervised learning*.
+
+
+--- Page 22 ---
+Regularisation | Parameter Constraints
+‒Multi -task learning
+
+
+--- Page 23 ---
+Regularisation | Parameter Constraints
+‒Multi -task learning
+‒ Generalised  forumaltion
+‒ 𝑍𝑖: One -hot task index / indicator / descriptor
+‒ 𝑓𝑌𝑋→𝑓𝑌𝑋,𝑍𝑖
+‒ Implementation
+‒ Shared and task specific parameters (negative transfer)
+‒ Concatenation/summation
+‒ Multiplication conditioning (gating/multi -head) 𝑍𝑖
+𝑋 𝑌
+
+
+--- Page 24 ---
+Regularisation | Unsupervised Learning and Generative ModellingRegularisation | Unsupervised Learning and Generative Modelling
+
+--- Page 25 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+‒Semi -supervised learning
+‒ Supervised learning: labelled data = data + labels, 𝑓𝑌𝑋
+‒ Semi -supervised learning: labelled data 𝑓𝑋,𝑌 + unlabelled  data 𝑓𝑋
+‒ Pseudo labels and entropy minimization, consistency
+
+
+--- Page 26 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+‒Semi -supervised learning
+‒ Student -Teacher
+
+
+--- Page 27 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+‒Semi -supervised learning
+‒ Contrastive learning
+Semi -supervised learning (for utilising unlabelled data)
+Representation learning (for benefit other tasks)
+e.g. SimCLR
+
+
+--- Page 28 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Autoencoder
+Autoencoder architecture: encoder - (low -dimension) ”code” - decoder
+Training loss: self -reconstructing difference, e.g. CE, MSE
+Latent “code space”
+
+
+--- Page 29 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Variational autoencoder
+Reparameterisation  of latent space
+
+
+--- Page 30 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Self-supervised learning: Masked autoencoder
+
+
+--- Page 31 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Self-supervised learning: Foundation models
+Large Language Model ChatGPT3 as an example
+Large -scale 
+Pre-training
+•Large data sets (500 billion tokens, words in web/books/Wikipedia)
+•Large -scale pre -training (80k A100 -GPU hours, 9ys)
+•Large models (175B parameters)
+•Fine -tuning (application -specific, efficient labelled data and compute)
+Pre-trained 
+Models
+Large Models
+Large Data Sets
+Fine -tuning
+Text 
+Generators
+Code AssistantsRecommenders
+Translators
+
+
+--- Page 32 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Generative adversarial networks
+Input 
+Noise z
+G (
+θ
+G
+)
+D (
+θ
+D
+)Samples 
+G(z)Logit 
+Real / FakeConditioning
+y
+Data  x
+
+--- Page 33 ---
+Regularisation | Unsupervised Learning and Generative Modelling
+Generative adversarial networks
+Input 
+Noise z
+G (
+θ
+G
+)
+D (
+θ
+D
+)Samples 
+G(z)Logit 
+Real / FakeConditioning
+y
+Data  x𝐽𝐺=−1
+2𝔼𝐳~𝑁 log𝐷𝐺𝐳𝐽𝐷=−1
+2𝔼𝐱~𝑃𝑑𝑎𝑡𝑎log ሻ 𝐷(𝐱−1
+2𝔼𝐳~𝑁log ൯ 1−𝐷(𝐺𝐳
+𝐽𝐺=−1
+2𝔼𝐳~𝑁,𝐲~𝑃𝑐𝑜𝑛𝑑log𝐷𝐺𝐳,𝐲,𝐲𝐽𝐷=−1
+2𝔼൫𝐱,𝐲ሻ~𝑃𝑑𝑎𝑡𝑎log ሻ 𝐷(𝐱,𝐲−1
+2𝔼𝐳~𝑁,𝐲~𝑃𝑐𝑜𝑛𝑑log ሻ 1−𝐷(𝐺𝐳,𝐲,𝐲
+
+--- Page 34 ---
+Regularisation | RandomnessRegularisation | Randomness
+
+--- Page 35 ---
+Noise
+‒ Gaussian
+‒ Uniform with predefined range
+‒ Bernoulli distribution, i.e. dropout
+‒ Inputs, e.g. augmentation, invariant to noise
+‒ Weights, e.g. RNN, at initialisation
+‒ Output targets, e.g. label smoothing
+‒ Edges / hidden units, e.g. dropout*
+‒ Sampling from uncertainty
+‒ Equivalent to penalty on weight norms
+…Regularisation | Randomness
+
+--- Page 36 ---
+Dropout
+‒ Drop as many as 80% of nodes
+‒ Use all nodes at inference
+‒ Dropout as model ensemble
+‒ Dropout as random noise
+‒ Dropout as Bayesian model sampling
+‒ Uncertainty estimation using dropout
+‒ Posterior estimation at inference
+‒ With convolutional layers?Regularisation | Randomness
+
+
+--- Page 37 ---
+Regularisation | Model CombiningRegularisation | Model Combining
+
+--- Page 38 ---
+Regularisation | Model Combining
+Bagging = bootstrap aggregating ∈ model averaging = ensemble
+‒ Independent errors are multiplicative
+‒ Fully correlated errors does not accumulate
+‒ Optimising multiple low -bias models “cancels” variance, i.e. more samples to estimate
+‒ Bagging: the same kind of model, trained multiple times with bootstrapped datasets
+- Re-trained on the same dataset
+- Challenge winners!
+‒ Committee: multiple models
+ e.g. dropout
+‒ Boosting: multiple models in sequence (convert weak learners to a strong learning)
+ e.g. Tree -based models*
+
+
+--- Page 39 ---
+‒Training strategies
+Early stopping, curriculum learning, data resampling.
+‒Data augmentation
+Random data transformation, affinity and diversity
+‒Invariance  and normalisation
+Spatial transformer networks, batch normalisation, reparameterization
+‒Parameter constraints
+Parameter norms, sparse representation, parameter sharing, multi -task, semi -supervised
+‒Unsupervised learning and generative modelling
+Autoencoder, generative adversarial network
+‒Randomness
+Noise, dropout
+‒Model combining
+Model averaging, ensemble, bagging/bootstrap aggregating, boostingRegularisation
+
+
+--- Page 40 ---
+Sequence Modelling
+Add two different regularization methods to the “image classification” 
+tutorial and compare the results.

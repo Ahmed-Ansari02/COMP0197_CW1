@@ -1,0 +1,532 @@
+--- Page 1 ---
+Department of Computer Science
+COMP0197: Applied Deep Learning
+Yipeng Hu
+yipeng.hu@ucl.ac.uk
+
+--- Page 2 ---
+- Multilayer Perceptron (MLP)
+- Anatomy of A Layer
+- Activation Functions
+- Architecture
+ Width and Depth | Branching and Joining | Skipping | Sampling | “Ignoring”
+- Architecture SearchDeep Feedforward Neural Networks
+
+
+--- Page 3 ---
+- Training
+- Loss Functions
+- Stochastic Gradient Descent
+ Minibatch | Epoch| Automatic Differentiation
+- Backpropagation
+ Computational Graph | Weight Initialisation | Adaptive Learning Rates
+- Distributed ComputingDeep Feedforward Neural Networks
+
+
+--- Page 4 ---
+Deep Feedforward Neural Networks | TrainingDeep Feedforward Neural Networks | Training
+
+--- Page 5 ---
+Deep Feedforward Neural Networks | Training
+Training Objectives
+-Supervised learning
+-Unsupervised learning
+-Reinforcement learning
+Supervised
+Unsupervised Reinforcement𝑦=𝑓(x; w)
+
+--- Page 6 ---
+Deep Feedforward Neural Networks | Training
+Training Objectives
+‒Optimising parameters/weights 
+‒Testing/predicting/inference 
+‒Generalisation
+‒Parameter estimation
+e.g. maximum likelihood principle
+𝐱𝑛𝑒𝑤 𝐲𝑛𝑒𝑤 𝑓(x; ෝw)𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝐭1
+𝐭2
+𝐭3
+𝐭𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲,𝐭Training
+Predicting
+
+--- Page 7 ---
+Deep Feedforward Neural Networks | Training
+Training Objectives
+‒Supervised learning
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝐲𝑛,𝐭𝑛
+=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝑓(𝐱𝑛;w),𝐭𝑛
+Why average ?
+𝐱𝑛𝑒𝑤 𝐲𝑛𝑒𝑤 𝑓(x; ෝw)𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝐭1
+𝐭2
+𝐭3
+𝐭𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲,𝐭Training
+Predicting
+
+--- Page 8 ---
+Deep Feedforward Neural Networks | Training
+Training Objectives
+‒Unsupervised learning
+‒Reinforcement learning
+𝐱𝑛𝑒𝑤 𝐲𝑛𝑒𝑤 𝑓(x; ෝw)𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲𝑖,𝐲𝑗Training
+Predicting
+
+--- Page 9 ---
+Deep Feedforward Neural Networks | Loss FunctionsDeep Feedforward Neural Networks | Loss Functions
+
+--- Page 10 ---
+Deep Feedforward Neural Networks | Loss Functions
+Supervised regression loss
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝐲𝑛,𝐭𝑛=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝑓(𝐱𝑛;w),𝐭𝑛
+‒Mean -squared -error (squared L2-norm)
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑦𝑛−𝑡𝑛2
+‒L1-norm
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑦𝑛−𝑡𝑛𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝐭1
+𝐭2
+𝐭3
+𝐭𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲,𝐭Training
+
+--- Page 11 ---
+Deep Feedforward Neural Networks | Loss Functions
+Supervised classification loss
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝐲𝑛,𝐭𝑛=1
+𝑁෍
+𝑛=1𝑁
+𝑑𝑓(𝐱𝑛;w),𝐭𝑛
+‒Binary cross -entropy
+𝓁𝐰=−1
+𝑁෍
+𝑛=1𝑁
+𝑡𝑛𝑙𝑜𝑔 𝑦𝑛+1−𝑡𝑛𝑙𝑜𝑔 1−𝑦𝑛
+‒Multi -class cross -entropy
+𝓁𝐰=−1
+𝑁෍
+𝑛=1𝑁
+෍
+𝑘=1𝐾
+𝑡𝑘,𝑛𝑙𝑜𝑔 𝑦𝑘,𝑛𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝐭1
+𝐭2
+𝐭3
+𝐭𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲,𝐭Training
+
+--- Page 12 ---
+Deep Feedforward Neural Networks | Loss Functions
+Cross -entropy loss with logits
+‒Binary cross -entropy
+𝓁𝐰=−1
+𝑁෍
+𝑛=1𝑁
+𝑡𝑛𝑙𝑛𝑦𝑛+1−𝑡𝑛𝑙𝑛1−𝑦𝑛
+‒Logistic sigmoid activation
+𝑦=𝑔𝑧=1
+1+𝑒−𝑧 
+Numerical stability*
+e.g.: 𝑡∙𝑙𝑛𝑦+1−𝑡𝑙𝑛1−𝑦=𝑡∙𝑙𝑛1+𝑒−𝑧+1−𝑡∙𝑧+𝑙𝑛1+𝑒−𝑧=
+ቊ𝑙𝑛1+𝑒−𝑧+𝑧−𝑧∙𝑡,𝑖𝑓 𝑧≥0 
+𝑙𝑛1+𝑒−𝑧+𝑧−𝑧∙𝑡,𝑖𝑓 𝑧<0=ቊ𝑙𝑛1+𝑒−𝑧+𝑧−𝑧∙𝑡,𝑖𝑓 𝑧≥0 
+𝑙𝑛1+𝑒−𝑧+𝑙𝑛𝑒𝑧−𝑧∙𝑡,𝑖𝑓 𝑧<0=
+ቊ𝑙𝑛1+𝑒−𝑧+𝑧−𝑧∙𝑡,𝑖𝑓 𝑧≥0 
+𝑙𝑛1+𝑒𝑧−𝑧∙𝑡,𝑖𝑓 𝑧<0
+
+
+--- Page 13 ---
+Deep Feedforward Neural Networks | Loss Functions
+Piecewise functions
+‒Label smoothing
+𝑡𝑛∗𝑘=ቊ𝑘,𝑖𝑓 𝑡𝑛<𝑘
+1−𝑘,𝑖𝑓 𝑡𝑛>1−𝑘
+‒Huber loss
+𝑑𝑦𝑛,𝑡𝑛; 𝛿=1
+2𝑦𝑛−𝑡𝑛2,𝑖𝑓𝑦𝑛−𝑡𝑛<𝛿
+𝛿∙𝑦𝑛−𝑡𝑛−1
+2𝛿2, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒
+ 
+‒Hinge loss
+𝑑𝑦𝑛,𝑡𝑛; 𝛽=൞1
+2𝛽𝑦𝑛−𝑡𝑛2,𝑖𝑓𝑦𝑛−𝑡𝑛<𝛽
+𝑦𝑛−𝑡𝑛, 𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒
+"𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒"
+
+--- Page 14 ---
+Deep Feedforward Neural Networks | Loss Functions
+Structured output
+‒Mean/sum “reduction” over dimensions/classes 
+𝑑𝐲𝑛,𝐭𝑛=෍
+𝑘=1𝐾
+𝑑𝑦𝑘,𝑛,𝑡𝑘,𝑛
+‒Set theory
+e.g. Intersection -of-union ( IoU), Jaccard and Dice
+𝑑𝐲𝑛,𝐭𝑛=−σ𝑘=1𝐾𝑦𝑘,𝑛∙𝑡𝑘,𝑛
+σ𝑘=1𝐾𝑦𝑘,𝑛+σ𝑘=1𝐾𝑡𝑘,𝑛
+‒Similarity measures
+e.g. Cosine, MMD, KL, EMD, and other divergence
+𝑑𝐲𝑛,𝐭𝑛=−𝐲𝑛∙𝐭𝑛
+𝐲𝑛∙𝐭𝑛
+
+
+--- Page 15 ---
+Deep Feedforward Neural Networks | Loss Functions
+Cost sensitivity
+‒(Re-)weighting positives and negatives
+𝑑𝑦𝑛,𝑡𝑛;𝛼𝑝𝑜𝑠 =−𝛼𝑝𝑜𝑠∙𝑡𝑛𝑙𝑜𝑔 𝑦𝑛−1−𝛼𝑝𝑜𝑠 ∙1−𝑡𝑛𝑙𝑜𝑔 1−𝑦𝑛
+‒Class imbalance
+i.e. Over - and under - data sampling with pre -defined frequencies
+𝓁𝐰𝐲𝑛,𝐭𝑛;𝜔𝑛=1
+𝑁෍
+𝑛=1𝑁
+𝜔𝑛𝑑𝐲𝑛,𝐭𝑛
+‒Weighting difficulties / predicted class probabilities
+e.g. Focal loss*
+𝑑𝑦𝑛,𝑡𝑛;𝛼𝑡,𝛾=−𝛼𝑡∙1−𝑦𝑛𝛾𝑙𝑜𝑔 𝑦𝑛,  𝑓𝑜𝑟 𝑡𝑛=1Predicted 
+positivePredicted 
+negative
+Positive £?
+Negative £?
+
+--- Page 16 ---
+Deep Feedforward Neural Networks | Loss Functions
+Unsupervised loss
+‒Representation learning
+e.g. self -reconstruction autoencoder
+𝓁𝐰=1
+𝑁෍
+𝑛=1𝑁
+𝑦𝑛−𝑥𝑛2
+‒Adversarial training*
+e.g. generator loss
+‒Regularisation* 
+e.g. semi -supervised, multi -task, self - and cycle consistency
+‒Pre-training and fine -tuning*
+‒Application -specific goodness -of-prediction measures*
+e.g. optical flow, registration, word embeddings
+‒Reward*𝐱1
+𝐱2
+𝐱3
+𝐱𝑁𝐲1
+𝐲2
+𝐲3
+𝐲𝑁𝑦=𝑓(x; w)
+…...𝑑𝐲𝑖,𝐲𝑗Training
+
+--- Page 17 ---
+Deep Feedforward Neural Networks | Stochastic Gradient DescentDeep Feedforward Neural Networks | Stochastic Gradient Descent
+
+--- Page 18 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Batch gradient descent
+𝓁𝐰=1
+𝑁σ𝑛=1𝑁𝑑𝑓(𝐱𝑛; w),𝐭𝑛= 𝔼𝐱, 𝐭~ො𝑝𝑑𝑎𝑡𝑎𝓁𝑓(𝐱; w),𝐭
+ෝ𝐰=min
+𝐰𝓁𝐰
+- using the entire training batch of 𝑁: 𝐱𝑚𝜏,𝐭𝑚𝜏 in 𝜏𝑡ℎ iteration
+𝑤𝜏+1=𝑤𝜏−𝜂𝜕𝓁
+𝜕𝑤𝐰𝜏
+𝜕𝓁
+𝜕𝑤𝐰𝜏=𝜕𝔼𝐱, 𝐭~ො𝑝𝑑𝑎𝑡𝑎
+𝜕𝑤𝐰𝜏
+Stochastic gradient descent 
+- sampling one: (𝐱𝜏;𝐭𝜏)
+  𝔼𝐱, 𝐭~ො𝑝𝑑𝑎𝑡𝑎=𝑑𝑓(𝐱𝜏;𝐰𝜏),𝐭𝜏
+Minibatch gradient descent 
+- sampling a minibatch with a size of 𝑀: 𝐱𝑚𝜏, 𝐭𝑚𝜏
+  𝔼𝐱, 𝐭~ො𝑝𝑑𝑎𝑡𝑎=1
+𝑀σ𝑚=1𝑀𝑑𝑓(𝐱𝑚𝜏;𝐰𝜏),𝐭𝑚𝜏𝓁
+w ෝ𝑤𝜕𝓁
+𝜕𝑤
+
+--- Page 19 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Stochastic (minibatch) gradient descent 
+Efficiency 
+Memory requirement
+Generalisation 
+
+
+--- Page 20 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Epoch - training data sampling and batching
+Practical things to consider:
+- Hardware, e.g. 2n, memory constraint
+- Training time vs. gradient accuracy
+- Software, e.g. within minibatch parallelisation
+- Regularising effect
+- Batch normalisation* and data normalisation
+- With - or without replacement? (faster convergence, maximising generalisation)
+- Bias with multiple epochs?
+
+--- Page 21 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+How to estimate partial derivatives? 
+ 𝑤𝜏+1=𝑤𝜏−𝜂𝜕𝓁𝐰𝜏
+𝜕𝑤
+‒Manual differentiation 
+Challenging, prone to error, the non -differentiable 
+‒Symbolic differentiation
+Complex and cryptic expression, the non -differentiable, computational complexity can be > O(2n)
+‒Numerical differentiation 
+Round -off/truncated error, computational complexity O(n)
+‒Automatic differentiation
+Baydin  et al “ Automatic Differentiation in Machine Learning: a Survey ”
+
+--- Page 22 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+𝜕𝑦
+𝜕𝑥=𝜕𝑦
+𝜕𝑧2∙𝜕𝑧2
+𝜕𝑧1∙𝜕𝑧1
+𝜕𝑥
+𝑦=𝑓𝑥=𝑓ℎ2ℎ1𝑥 ,𝑤ℎ𝑒𝑟𝑒  ቊ𝑧1=ℎ1𝑥
+𝑧2=ℎ2𝑧1
+Baydin  et al “ Automatic Differentiation in Machine Learning: a Survey ”
+
+--- Page 23 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Automatic differentiation 
+𝜕𝑦
+𝜕𝑥=𝜕𝑦
+𝜕𝑧2∙𝜕𝑧2
+𝜕𝑧1∙𝜕𝑧1
+𝜕𝑥
+𝑦=𝑓𝑥=𝑓ℎ2ℎ1𝑥 ,𝑤ℎ𝑒𝑟𝑒  ቊ𝑧1=ℎ1𝑥
+𝑧2=ℎ2𝑧1
+“All numerical computations are ultimately compositions of a finite set of elementary operations for which 
+derivatives are known (Verma, 2000; Griewank  and Walther, 2008), and combining the derivatives of the 
+constituent operations through the chain rule gives the derivative of the overall composition.”
+‒Control flow, e.g. branching, loops, recursion
+‒Approximating non -/piecewise -differentiable functions?
+‒Reverse accumulation algorithm
+‒Step 1 forward evaluating 
+‒Step 2 reverse derivatives
+Baydin  et al “ Automatic Differentiation in Machine Learning: a Survey ”
+
+
+--- Page 24 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Automatic differentiation 
+‒Reverse accumulation algorithm
+‒Step 1 forward evaluating all intermediate variables and book -keeping the path – computational 
+graph
+𝑧𝑖=𝑓𝑖(𝑥)
+𝑧𝑗=𝑓𝑗(𝑧𝑖)
+𝑧𝑘=𝑓𝑘(𝑧𝑖)
+𝑦=𝑓𝑦(𝑧𝑖,𝑧𝑘)
+‒Step 2 reverse derivatives accumulating the stored? intermediate derivatives (*) – using the chain 
+rule 
+𝑧𝑗∗=𝜕𝑦
+𝜕𝑧𝑗 
+𝑧𝑘∗=𝜕𝑦
+𝜕𝑧𝑘 
+𝑧𝑖∗=𝜕𝑦
+𝜕𝑧𝑖=𝜕𝑦
+𝜕𝑧𝑗𝜕𝑧𝑗
+𝜕𝑧𝑖+𝜕𝑦
+𝜕𝑧𝑘𝜕𝑧𝑘
+𝜕𝑧𝑖=𝑧𝑗∗𝜕𝑧𝑗
+𝜕𝑧𝑖+𝑧𝑘∗𝜕𝑧𝑘
+𝜕𝑧𝑖  
+𝑥∗=𝜕𝑦
+𝜕𝑥=𝜕𝑦
+𝜕𝑧𝑖𝜕𝑧𝑖
+𝜕𝑥 𝑥∗𝑦 𝑧𝑖∗
+𝑧𝑘∗𝑧𝑗∗𝑥 𝑦 𝑧𝑖
+𝑧𝑘𝑧𝑗
+
+--- Page 25 ---
+Deep Feedforward Neural Networks | Stochastic Gradient Descent
+Automatic differentiation 
+‒Store the intermediate derivatives
+𝑧𝑖∗=𝜕𝑦
+𝜕𝑧𝑖=𝜕𝑦
+𝜕𝑧𝑗𝜕𝑧𝑗
+𝜕𝑧𝑖+𝜕𝑦
+𝜕𝑧𝑘𝜕𝑧𝑘
+𝜕𝑧𝑖=𝑧𝑗∗𝜕𝑧𝑗
+𝜕𝑧𝑖+𝑧𝑘∗𝜕𝑧𝑘
+𝜕𝑧𝑖
+𝑧𝑙∗=𝜕𝑦
+𝜕𝑧𝑙=𝜕𝑦
+𝜕𝑧𝑘𝜕𝑧𝑘
+𝜕𝑧𝑙=𝑧𝑘∗𝜕𝑧𝑘
+𝜕𝑧𝑙
+‒Store vs. re -compute: memory vs. speed𝑥 𝑦 𝑧𝑖
+𝑧𝑘𝑧𝑗
+𝑧𝑙
+𝑥∗𝑦 𝑧𝑖∗
+𝑧𝑘∗𝑧𝑗∗
+𝑧𝑙∗
+
+--- Page 26 ---
+Deep Feedforward Neural Networks | BackpropagationDeep Feedforward Neural Networks | Backpropagation
+
+--- Page 27 ---
+Deep Feedforward Neural Networks | Backpropagation
+Computational graph
+‒Reverse accumulation algorithm
+‒Operations (Ops), directed edge: allowable simple functions
+‒Nodes: scalar, vector, matrix or tensor variables
+‒Output node: sigmoid / softmax  / linear node𝑥 𝑙𝑦 𝑤𝑖
+𝑤𝑘𝑤𝑗
+𝑥 𝑙𝑦 𝑤𝑖∗
+𝑤𝑘∗𝑤𝑗∗𝑥 𝑙𝑦 𝑤𝑖
+𝑤𝑘𝑤𝑗
+𝑤𝑙
+𝑥 𝑙𝑦 𝑤𝑖∗
+𝑤𝑘∗𝑤𝑗∗
+𝑤𝑙∗
+
+--- Page 28 ---
+Deep Feedforward Neural Networks | Backpropagation
+Backpropagation implementation consideration
+Practical things to consider
+‒What derivatives to store, weights, memory vs. speed
+‒Data type casting and numerical precision
+‒Differentiation, analytical ops, approximation
+‒Tensor -valued nodes, high dimensional
+‒Higher -order derivatives?
+‒TensorFlow and PyTorch , reference -quality implementations
+𝑥 𝑙𝑦 𝑤𝑖∗
+𝑤𝑘∗𝑤𝑗∗
+𝑤𝑙∗
+
+--- Page 29 ---
+Deep Feedforward Neural Networks | Backpropagation
+Weight initialisation
+‒Saturation
+‒Symmetry
+‒Hierarchy
+𝑥 𝑙𝑦 𝑤𝑖∗
+𝑤𝑘∗𝑤𝑗∗
+𝜕𝑙𝑦
+𝜕𝑤0=𝜕𝑙𝑦
+𝜕𝑤2∙𝜕𝑤2
+𝜕𝑤1∙𝜕𝑤1
+𝜕𝑤0
+
+--- Page 30 ---
+Deep Feedforward Neural Networks | Backpropagation
+Weight initialisation
+‒Saturation
+‒Symmetry
+‒Hierarchy
+‒Constant initialisation, saturation with relu
+‒Random initialisation, Gaussian, uniform
+‒Xavier Glorot  initialiser: 𝑤𝑖,𝑗~𝑈−1
+𝑛,1
+𝑛,𝑛=𝐽 (size of the previous layer)
+‒Other initial values, e.g. precision, identity 
+‒Consider the evolving roles of these de facto  techniques
+100
+010
+001
+
+--- Page 31 ---
+Deep Feedforward Neural Networks | Backpropagation
+Adaptive Learning Rates
+‒Small vs. big learning rate / step size
+‒Higher -order
+‒Momentum (second -derivative approximation)
+𝑤𝜏+1=𝑤𝜏−𝜂𝜕𝓁𝐰𝜏
+𝜕𝑤
+𝑤𝜏+1=𝑤𝜏+𝑣𝜏
+𝑣𝜏=α𝑣𝜏−1−𝜂𝜕𝓁𝐰𝜏
+𝜕𝑤𝓁
+w ෝ𝑤𝜕𝓁
+𝜕𝑤
+
+--- Page 32 ---
+Deep Feedforward Neural Networks | Backpropagation
+Adaptive Learning Rates
+
+
+--- Page 33 ---
+Deep Feedforward Neural Networks | Backpropagation
+Adaptive Learning Rates
+
+
+--- Page 34 ---
+Deep Feedforward Neural Networks | Backpropagation
+Adaptive Learning Rates
+
+
+--- Page 35 ---
+Deep Feedforward Neural Networks | Distributed ComputingDeep Feedforward Neural Networks | Distributed Computing
+
+--- Page 36 ---
+Deep Feedforward Neural Networks | Distributed Computing
+Hardware
+‒General -purpose computing on graphics processing units (GP GPU)
+‒Multi -core CPU
+‒Multiple GPU
+‒TPU
+Software
+‒(Compute Unified Device Architecture) CUDA (C/C++, Fortran)
+‒JAX (automatic differentiation)
+‒TensorFlow ecosystem
+Keras , TensorBoard , TF Addons, TF Graphics, TF Probability, TF I/O, TFX, TRFL, TensorLayer , NiftyNet …
+‒PyTorch  ecosystem
+Torchvision , torchaudio , torchtext , torchserve , PyTorch -NLP , PyTorch  Geometric Ignite, Lightning, 
+MONAI…
+
+--- Page 37 ---
+- Training
+- Loss Functions
+- Stochastic Gradient Descent
+ Minibatch | Epoch| Automatic Differentiation
+- Backpropagation
+ Computational Graph | Weight Initialisation | Adaptive Learning Rates
+- Distributed ComputingDeep Feedforward Neural Networks
